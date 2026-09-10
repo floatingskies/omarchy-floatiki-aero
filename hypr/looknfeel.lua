@@ -70,10 +70,13 @@ hl.animation({ leaf = "fade", enabled = true, speed = 5, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "default" })
 
 -- Glass blur on shell layers (taskbar / start-menu style surfaces).
+-- xray makes the backdrop blur sample the background directly instead of
+-- double-frosting the layer's own paint, so menus read as clear glossy glass
+-- rather than milky frosted plastic.
 hl.layer_rule({ blur = true, ignore_alpha = 0.1, match = { namespace = "omarchy-bar" } })
-hl.layer_rule({ blur = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-menu$" } })
-hl.layer_rule({ blur = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-clipboard$" } })
-hl.layer_rule({ blur = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-image-selector$" } })
+hl.layer_rule({ blur = true, xray = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-menu$" } })
+hl.layer_rule({ blur = true, xray = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-clipboard$" } })
+hl.layer_rule({ blur = true, xray = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-image-selector$" } })
 
 -- Windows 7 window bodies were solid; only give a whisper of inactive fade.
 o.window({ tag = "default-opacity" }, { opacity = "1.0 0.97" })

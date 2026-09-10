@@ -9,13 +9,13 @@ background-alpha = 0.55
 text             = "#eaeff5"
 
 [menu]
-background       = "#0e1622"
-background-alpha = 0.6
+background       = "#1b2c44"
+background-alpha = 0.42
 text             = "#eaeff5"
 border           = "#6fd4ff"
-border-alpha     = 0.45
+border-alpha     = 0.55
 scrim            = "#000000"
-scrim-alpha      = 0.5
+scrim-alpha      = 0.45
 selected-background       = "#6fd4ff"
 selected-background-alpha = 0.22
 selected-text             = "#ffffff"
@@ -23,11 +23,11 @@ selected-border           = "#9adcff"
 selected-border-alpha     = 0.7
 
 [popups]
-background       = "#0e1622"
-background-alpha = 0.6
+background       = "#1b2c44"
+background-alpha = 0.42
 text             = "#eaeff5"
 border           = "#6fd4ff"
-border-alpha     = 0.35
+border-alpha     = 0.45
 
 [tooltip]
 background       = "#fffed4"
@@ -37,11 +37,11 @@ border           = "#cfcfa0"
 border-alpha     = 1.0
 
 [notifications]
-background       = "#0e1622"
-background-alpha = 0.6
+background       = "#1b2c44"
+background-alpha = 0.42
 text             = "#eaeff5"
 border           = "#6fd4ff"
-border-alpha     = 0.35
+border-alpha     = 0.45
 
 [controls]
 normal-color              = "#eaeff5"
