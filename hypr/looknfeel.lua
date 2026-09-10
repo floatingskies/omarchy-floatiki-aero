@@ -1,66 +1,82 @@
--- Frutiger Aero look and feel — glassy, translucent, skeuomorphic depth.
+-- Windows 7 / real Frutiger Aero glossy look.
+-- Chrome-style glass borders, soft Aero backdrop blur, solid window bodies,
+-- and a glossy screen shader for the reflective sheen.
+
+local home = os.getenv("HOME") or ""
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#general
 hl.config({
   general = {
-    gaps_in = 5,
-    gaps_out = 10,
-    border_size = 1,
+    gaps_in = 2,
+    gaps_out = 4,
+    -- Win7 glass frame: a subtle 2px border reads like the old chrome.
+    border_size = 2,
     layout = "dwindle",
     resize_on_border = true,
+
+    col = {
+      -- Active window: glossy blue "glass frame" gradient, light at the top.
+      active_border = {
+        colors = { "rgb(9ee8ff)", "rgb(2a7ad4)" },
+        angle = 90,
+      },
+      inactive_border = {
+        colors = { "rgb(2a3442)", "rgb(12161e)" },
+        angle = 90,
+      },
+    },
   },
 })
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration
 hl.config({
   decoration = {
-    rounding = 12,
-    dim_inactive = true,
-    dim_strength = 0.1,
+    -- Windows 7 window bodies were essentially square with a hair of rounding.
+    rounding = 4,
+    dim_inactive = false,
 
+    -- Soft Aero shadow under windows.
     shadow = {
       enabled = true,
-      range = 16,
-      render_power = 5,
-      color = "rgba(0,20,20,0.35)",
+      range = 20,
+      render_power = 4,
+      color = "rgba(0,0,0,0.30)",
     },
 
+    -- Glass blur: soft, wide, with a strong frutiger saturation bleed.
     blur = {
       enabled = true,
-      size = 6,
-      passes = 5,
-      vibrancy = 0.3,
+      size = 4,
+      passes = 3,
+      vibrancy = 0.35,
       noise = 0.02,
-      contrast = 0.9,
-      brightness = 0.8,
+      contrast = 1.0,
+      brightness = 1.0,
     },
+
+    -- Glossy screen-wide sheen (see shaders/glossy.frag).
+    screen_shader = home .. "/.config/hypr/glossy.frag",
   },
 })
 
--- Frutiger Aero bezier — fast, snappy, like the original aero feel.
-hl.curve("aeroBezier", { type = "bezier", points = { { 0, 1 }, { 0.18, 1 } } })
+-- Win7 animation feel: quick ~200ms ease-out sweeps.
+hl.curve("win7Ease", { type = "bezier", points = { { 0.33, 1 }, { 0.68, 1 } } })
 
-hl.animation({ leaf = "windows", enabled = true, speed = 1.5, bezier = "aeroBezier" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "aeroBezier", style = "popin 95%" })
-hl.animation({ leaf = "border", enabled = true, speed = 12, bezier = "aeroBezier" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 5, bezier = "default" })
-hl.animation({ leaf = "fade", enabled = true, speed = 6, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "default" })
+hl.animation({ leaf = "windows", enabled = true, speed = 5, bezier = "win7Ease" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 4, bezier = "win7Ease", style = "popin 85%" })
+hl.animation({ leaf = "border", enabled = true, speed = 6, bezier = "win7Ease" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 4, bezier = "default" })
+hl.animation({ leaf = "fade", enabled = true, speed = 5, bezier = "default" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "default" })
 
--- Skeuomorphic glass blur on shell layers — mimics diiki-aero's
--- waybar/wofi/eww blur rules. The bar and menus get a frosted-glass
--- backdrop blur so they look like translucent acrylic panels.
-hl.layer_rule({ blur = true, ignore_alpha = 0.15, match = { namespace = "omarchy-bar" } })
-hl.layer_rule({ blur = true, ignore_alpha = 0.1, match = { namespace = "^omarchy-menu$" } })
-hl.layer_rule({ blur = true, ignore_alpha = 0.1, match = { namespace = "^omarchy-clipboard$" } })
-hl.layer_rule({ blur = true, ignore_alpha = 0.1, match = { namespace = "^omarchy-image-selector$" } })
+-- Glass blur on shell layers (taskbar / start-menu style surfaces).
+hl.layer_rule({ blur = true, ignore_alpha = 0.1, match = { namespace = "omarchy-bar" } })
+hl.layer_rule({ blur = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-menu$" } })
+hl.layer_rule({ blur = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-clipboard$" } })
+hl.layer_rule({ blur = true, ignore_alpha = 0.08, match = { namespace = "^omarchy-image-selector$" } })
 
--- Default window opacity — subtle glass translucency like diiki-aero's
--- active_opacity=1.0 / inactive_opacity=1 but with Omarchy's gentle fade.
-o.window({ tag = "default-opacity" }, { opacity = "0.8 0.75" })
-
--- Terminals stay slightly more opaque for readability.
-o.window({ class = "^(kitty|foot|alacritty|ghostty)$" }, { opacity = "0.85 0.8" })
+-- Windows 7 window bodies were solid; only give a whisper of inactive fade.
+o.window({ tag = "default-opacity" }, { opacity = "1.0 0.97" })
 
 -- https://wiki.hypr.land/Configuring/Dwindle-Layout/
 hl.config({

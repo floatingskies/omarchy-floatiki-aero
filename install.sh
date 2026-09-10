@@ -15,7 +15,7 @@ Usage: ./install.sh [options]
 
 Options:
   --transparent   Also apply the fully transparent bar (shell.json). Default:
-                  only hypr/looknfeel.lua + theme/ + shell.toml are installed.
+                  only hypr/looknfeel.lua + shaders/ + theme/ + shell.toml are installed.
   --no-reload     Copy files only; skip `omarchy theme set` and `hyprctl reload`.
   -h, --help      Show this help.
 
@@ -63,6 +63,7 @@ mkdir -p "$BACKUP_DIR"
 
 echo "-- Backing up existing configs --"
 backup_target "${CONFIG_DIR}/hypr/looknfeel.lua"   "config/hypr/looknfeel.lua"
+backup_target "${CONFIG_DIR}/hypr/glossy.frag"     "config/hypr/glossy.frag"
 backup_target "${THEME_DIR}"                       "config/omarchy/themes/frutiger-aero"
 backup_target "${CONFIG_DIR}/omarchy/shell.toml"   "config/omarchy/shell.toml"
 if [[ "$TRANSPARENT_BAR" == true ]]; then
@@ -74,12 +75,14 @@ echo "-- Installing files --"
 mkdir -p "${CONFIG_DIR}/hypr"
 mkdir -p "$THEME_DIR"
 cp "${REPO_DIR}/hypr/looknfeel.lua" "${CONFIG_DIR}/hypr/looknfeel.lua"
+cp "${REPO_DIR}/shaders/glossy.frag" "${CONFIG_DIR}/hypr/glossy.frag"
 cp -r "${REPO_DIR}/theme/."        "$THEME_DIR/"
 cp "${REPO_DIR}/shell.toml"        "${CONFIG_DIR}/omarchy/shell.toml"
 if [[ "$TRANSPARENT_BAR" == true ]]; then
   cp "${REPO_DIR}/shell.json" "${CONFIG_DIR}/omarchy/shell.json"
 fi
 echo "  ✓ hypr/looknfeel.lua            → ~/.config/hypr/looknfeel.lua"
+echo "  ✓ shaders/glossy.frag           → ~/.config/hypr/glossy.frag"
 echo "  ✓ theme/                        → ~/.config/omarchy/themes/frutiger-aero/"
 echo "  ✓ shell.toml                    → ~/.config/omarchy/shell.toml"
 if [[ "$TRANSPARENT_BAR" == true ]]; then
@@ -112,6 +115,7 @@ if [[ "$TRANSPARENT_BAR" == true ]]; then
   echo "  cp -r ${BACKUP_DIR}/config/* ~/.config/"
 else
   echo "  cp ${BACKUP_DIR}/config/hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua"
+  echo "  cp ${BACKUP_DIR}/config/hypr/glossy.frag ~/.config/hypr/glossy.frag"
   echo "  rm -rf ~/.config/omarchy/themes/frutiger-aero"
   echo "  cp ${BACKUP_DIR}/config/omarchy/themes/frutiger-aero ~/.config/omarchy/themes/frutiger-aero"
   echo "  cp ${BACKUP_DIR}/config/omarchy/shell.toml ~/.config/omarchy/shell.toml"
