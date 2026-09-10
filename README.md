@@ -28,50 +28,51 @@ config system instead of waybar/eww/wofi.
 
 ## Install
 
-> Back up your current configs first:
-> `cp ~/.config/omarchy/themes ~/.config/omarchy/themes.backup` (if present)
+The installer backs up everything it replaces to
+`~/.cache/omarchy-floatiki-aero/backup-<timestamp>/` before copying.
 
-1. **Clone the repo**
+1. **Clone & install**
 
    ```bash
    git clone --depth 1 https://github.com/arikcloss/omarchy-floatiki-aero
    cd omarchy-floatiki-aero
-   ```
-
-2. **Copy the Hyprland look & feel**
-
-   ```bash
-   cp hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua
-   ```
-
-3. **Install the theme**
-
-   ```bash
-   mkdir -p ~/.config/omarchy/themes/frutiger-aero
-   cp -r theme/* ~/.config/omarchy/themes/frutiger-aero/
-   ```
-
-4. **Apply the user-level shell overrides** (liquid-glass surfaces)
-
-   ```bash
-   cp shell.toml ~/.config/omarchy/shell.toml
-   ```
-
-5. **(Optional) Enable the transparent bar with blur show-through**
-
-   ```bash
-   cp shell.json ~/.config/omarchy/shell.json
-   ```
-
-6. **Activate**
-
-   ```bash
-   omarchy theme set frutiger-aero
-   hyprctl reload
+   ./install.sh
    ```
 
    The bar should instantly become glassy. Log out and back in if any surface
    still looks solid.
+
+   Options:
+
+   | Flag | Effect |
+   |------|--------|
+   | `--transparent` | Also apply the fully transparent bar (`shell.json`) so blur shows through the whole bar |
+   | `--no-reload` | Copy files only; skip activating the theme / reloading Hyprland |
+
+   To restore, copy files back from the printed backup path (e.g.
+   `cp -r ~/.cache/omarchy-floatiki-aero/backup-<timestamp>/config/* ~/.config/`).
+
+### Manual install (no script)
+
+```bash
+# Back up your current configs first (script does this automatically):
+cp ~/.config/hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua.bak
+cp ~/.config/omarchy/shell.toml ~/.config/omarchy/shell.toml.bak
+mkdir -p ~/.config/omarchy/themes/frutiger-aero
+cp -r ~/.config/omarchy/themes/frutiger-aero ~/.config/omarchy/themes/frutiger-aero.bak
+
+# Install:
+cp hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua
+cp -r theme/* ~/.config/omarchy/themes/frutiger-aero/
+cp shell.toml ~/.config/omarchy/shell.toml
+
+# Optional: transparent bar with blur show-through
+cp shell.json ~/.config/omarchy/shell.json
+
+# Activate:
+omarchy theme set frutiger-aero
+hyprctl reload
+```
 
 ## Customization
 
@@ -89,8 +90,12 @@ All knobs are commented/obvious in the files:
 
 ```bash
 omarchy theme set catppuccin          # or any stock theme
+# Restore the look & feel and surfaces from your install backup, e.g.:
+cp -r ~/.cache/omarchy-floatiki-aero/backup-<timestamp>/config/* ~/.config/
+
+# Or reset Omarchy stock configs entirely:
 omarchy refresh hyprland              # restores stock looknfeel.lua
-rm ~/.config/omarchy/shell.toml ~/.config/omarchy/shell.json   # (your copies if desired)
+rm -rf ~/.config/omarchy/themes/frutiger-aero
 ```
 
 ## Credits
@@ -101,4 +106,4 @@ rm ~/.config/omarchy/shell.toml ~/.config/omarchy/shell.json   # (your copies if
 
 ## License
 
-MIT — see [license](license) if you keep it in this repo.
+MIT — see [license](license).
