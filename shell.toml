@@ -1,0 +1,44 @@
+[font]
+base-size = 14
+
+[bar]
+background-alpha = 0.0
+
+[menu]
+background-alpha = 0.35
+border           = "#20d0fc"
+border-alpha     = 0.4
+scrim-alpha      = 0.4
+selected-background-alpha = 0.15
+selected-border-alpha   = 0.6
+
+[popups]
+background-alpha = 0.35
+border           = "#20d0fc"
+border-alpha     = 0.3
+
+[tooltip]
+background-alpha = 0.4
+border           = "#20d0fc"
+border-alpha     = 0.35
+
+[notifications]
+background-alpha = 0.35
+border           = "#20d0fc"
+border-alpha     = 0.3
+
+[controls]
+normal-fill-alpha       = 0.06
+normal-border           = "#20d0fc"
+normal-border-alpha     = 0.2
+hover-cursor-fill-alpha     = 0.12
+hover-cursor-border         = "#20d0fc"
+hover-cursor-border-alpha   = 0.5
+focus-fill-alpha         = 0.12
+focus-border             = "#20d0fc"
+focus-border-alpha       = 0.5
+selected-fill-alpha      = 0.2
+selected-border          = "#20d0fc"
+selected-border-alpha    = 0.8
+pressed-fill-alpha       = 0.25
+selection-fill-alpha     = 0.4

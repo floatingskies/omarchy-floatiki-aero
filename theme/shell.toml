@@ -1,0 +1,69 @@
+# Frutiger Aero liquid-glass shell surfaces.
+
+[bar]
+background       = "#081a1a"
+background-alpha = 0.0
+text             = "#dcdcdc"
+
+[menu]
+background       = "#081a1a"
+background-alpha = 0.35
+text             = "#dcdcdc"
+border           = "#20d0fc"
+border-alpha     = 0.4
+scrim            = "#000000"
+scrim-alpha      = 0.4
+selected-background     = "#20d0fc"
+selected-background-alpha = 0.15
+selected-text           = "#ffffff"
+selected-border         = "#20d0fc"
+selected-border-alpha   = 0.6
+
+[popups]
+background       = "#081a1a"
+background-alpha = 0.35
+text             = "#dcdcdc"
+border           = "#20d0fc"
+border-alpha     = 0.3
+
+[tooltip]
+background       = "#081a1a"
+background-alpha = 0.4
+text             = "#dcdcdc"
+border           = "#20d0fc"
+border-alpha     = 0.35
+
+[notifications]
+background       = "#081a1a"
+background-alpha = 0.35
+text             = "#dcdcdc"
+border           = "#20d0fc"
+border-alpha     = 0.3
+
+[controls]
+normal-color            = "#dcdcdc"
+normal-fill-alpha       = 0.06
+normal-border           = "#20d0fc"
+normal-border-width     = 1
+normal-border-alpha     = 0.2
+
+hover-cursor-color          = "#20d0fc"
+hover-cursor-fill-alpha     = 0.12
+hover-cursor-border         = "#20d0fc"
+hover-cursor-border-width   = 1
+hover-cursor-border-alpha   = 0.5
+
+focus-color              = "#20d0fc"
+focus-fill-alpha         = 0.12
+focus-border             = "#20d0fc"
+focus-border-width       = 1
+focus-border-alpha       = 0.5
+
+selected-color           = "#ffffff"
+selected-fill-alpha      = 0.2
+selected-border          = "#20d0fc"
+selected-border-width    = 1
+selected-border-alpha    = 0.8
+
+pressed-fill-alpha       = 0.25
+selection-fill-alpha     = 0.4
